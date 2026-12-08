@@ -118,12 +118,15 @@ PlasmoidItem {
         Component.onCompleted: {
             (favoritesModel as Kicker.KAStatsFavoritesModel).initForClient("org.kde.plasma.kicker.favorites.instance-" + Plasmoid.id)
 
-            if (!Plasmoid.configuration.favoritesPortedToKAstats) {
-                if (favoritesModel.count < 1) {
-                    (favoritesModel as Kicker.KAStatsFavoritesModel).portOldFavorites(Plasmoid.configuration.favoriteApps);
-                }
-                Plasmoid.configuration.favoritesPortedToKAstats = true;
+            // KDE6 Touch Start: /etc/skel からコピーした設定で始まる新しいユーザーでも、お気に入りが空にならないようにする。
+            // お気に入りの実体はユーザーごとのデータベース（KActivities）にあり、設定ファイルだけをコピーしても
+            // 引き継がれない。そこで、データベース側が空のときは設定ファイルの favoriteApps から読み込む。
+            // （元は favoritesPortedToKAstats が false のときだけ読み込んでいた。
+            //   お気に入りを全部外した場合は favoriteApps も空になるので、勝手に戻ることはない）
+            if (favoritesModel.count < 1 && Plasmoid.configuration.favoriteApps.length > 0) {
+                (favoritesModel as Kicker.KAStatsFavoritesModel).portOldFavorites(Plasmoid.configuration.favoriteApps);
             }
+            Plasmoid.configuration.favoritesPortedToKAstats = true;
         }
     }
 
