@@ -1,0 +1,32 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ],
+    "KPlugin": {
+        "Id": "xyz.enoki.kde6touchstart",
+        "Name": "KDE6 Touch Start",
+        "Name[ja]": "KDE6 Touch Start",
+        "Description": "A fullscreen application launcher for Plasma 6 that can be scrolled with a touchscreen",
+        "Description[ja]": "タッチ操作でスクロールできる Plasma 6 用のフルスクリーンのアプリケーションランチャー",
+        "Icon": "start-here-kde",
+        "Category": "Application Launchers",
+        "FormFactors": [
+            "desktop"
+        ],
+        "License": "GPL-2.0+",
+        "Version": "1.0.0",
+        "Website": "https://enoki.xyz",
+        "Authors": [
+            {
+                "Name": "Eike Hein",
+                "Email": "hein@kde.org"
+            },
+            {
+                "Name": "ENOKI ELECTRONICS",
+                "Email": "info@enoki.xyz"
+            }
+        ]
+    }
+}
